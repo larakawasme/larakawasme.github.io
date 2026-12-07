@@ -1,0 +1,58 @@
+/* ===== Top banner: window seat or Fair Isle knit ===== */
+.hero { position: relative; height: calc(100vh - 58px); min-height: 600px; max-height: 860px; overflow: hidden; background: var(--bg); }
+.bn { position: absolute; inset: 0; display: none; }
+.hero[data-banner="window"] .bn-window, .hero[data-banner="knit"] .bn-knit { display: block; }
+
+.hero-copy { position: absolute; z-index: 5; left: clamp(16px, 6vw, 96px); top: 50%; transform: translateY(-50%); max-width: 470px; }
+.hero-copy .eyebrow { color: inherit; opacity: .75; letter-spacing: .14em; }
+.hero-name { font: 400 clamp(3rem, 7vw, 5.6rem)/1 "Fraunces", serif; letter-spacing: -.02em; margin: 0 0 18px; }
+.hero-copy .lede { font: 300 1.15rem/1.55 "Fraunces", serif; color: inherit; opacity: .85; margin: 0; }
+
+/* ---- window seat ---- */
+.hero[data-banner="window"] { --wall: #efd9c8; --light: #fff4e6; --frame: #FBF1E4; --sil: #1d2b27; --txt: #0B3A30; color: var(--txt); }
+.hero[data-banner="window"] .hero-copy { max-width: 400px; }
+.wall { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 75% at 70% 52%, color-mix(in srgb, var(--light) 45%, var(--wall)), var(--wall) 60%, color-mix(in srgb, var(--wall) 70%, #000) 115%); }
+.window { position: absolute; right: 6%; top: 9%; width: min(52%, 820px); height: 66%; border-radius: 4px; overflow: hidden;
+  box-shadow: 0 0 0 16px var(--frame), 0 0 0 17px rgba(0,0,0,.12), 0 30px 60px -20px rgba(0,0,0,.35), inset 0 0 40px rgba(0,0,0,.18); }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; }
+.window::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 12px; transform: translateX(-50%); background: var(--frame); box-shadow: 0 0 6px rgba(0,0,0,.18); }
+.glass { position: absolute; inset: 0; z-index: 1; background: linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 30%, rgba(255,255,255,.06) 55%, rgba(255,255,255,0) 70%); pointer-events: none; }
+.sill { position: absolute; right: calc(6% - 40px); width: calc(min(52%, 820px) + 80px); top: calc(9% + 66% + 16px); height: 26px; border-radius: 3px;
+  background: linear-gradient(var(--frame), color-mix(in srgb, var(--frame) 70%, #000)); box-shadow: 0 14px 24px -10px rgba(0,0,0,.45); z-index: 3; }
+.things { position: absolute; right: 6%; width: min(52%, 820px); top: calc(9% + 66% + 16px); transform: translateY(-100%); z-index: 3; height: auto; }
+.things .s { fill: var(--sil); }
+.things .rim { fill: none; stroke: var(--light); stroke-opacity: .45; stroke-width: 1.4; }
+.steam { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 3; stroke-linecap: round; filter: blur(2.5px); animation: steam 4.5s ease-in infinite; }
+.steam.two { animation-delay: 2.2s; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(8px); } 25% { opacity: .9; } 100% { opacity: 0; transform: translateY(-34px); } }
+.tail { transform-origin: 314px 124px; animation: tail 6s ease-in-out infinite; }
+@keyframes tail { 0%, 70%, 100% { transform: rotate(0deg); } 78% { transform: rotate(-9deg); } 86% { transform: rotate(4deg); } }
+.hero[data-banner="window"] .btn:not(.primary) { color: var(--txt); border-color: var(--txt); }
+.hero[data-banner="window"] .btn.primary { background: #355E58; border-color: #355E58; color: #FBF1E4; }
+.clock { display: none; position: absolute; z-index: 6; left: clamp(16px, 6vw, 96px); bottom: 24px; gap: 6px; align-items: center; flex-wrap: wrap; font: 500 .72rem "JetBrains Mono", monospace; color: var(--txt); }
+.hero[data-banner="window"] .clock { display: flex; }
+.clock button { background: rgba(255,255,255,.18); color: inherit; border: 1px solid currentColor; border-radius: 999px; padding: 3px 10px; font: inherit; cursor: pointer; opacity: .75; }
+.clock button.on { opacity: 1; background: rgba(255,255,255,.4); }
+
+/* ---- Fair Isle knit ---- */
+.hero[data-banner="knit"] { color: #0B3A30; }
+.hero[data-banner="knit"] .btn.primary { background: #355E58; border-color: #355E58; color: #FBF1E4; }
+.hero[data-banner="knit"] .btn:not(.primary) { color: #0B3A30; border-color: #0B3A30; }
+#knit { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bn-knit .shade { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, rgba(251,241,228,.97) 0%, rgba(251,241,228,.9) 30%, rgba(251,241,228,.3) 52%, rgba(251,241,228,0) 64%),
+              radial-gradient(ellipse at 80% 20%, rgba(255,248,230,.25), transparent 50%),
+              radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(11,58,48,.28) 100%); }
+
+@media (max-width: 860px) {
+  .hero { height: auto; max-height: none; min-height: 0; display: flex; flex-direction: column; }
+  .hero-copy { order: -1; position: relative; top: auto; transform: none; left: 0; padding: 48px 16px 24px; }
+  .hero[data-banner="window"] { background: var(--wall); }
+  .hero[data-banner="window"] .bn-window { position: relative; height: 360px; }
+  .window { left: 28px; right: 28px; width: auto; top: 20px; height: 240px; }
+  .sill { left: 10px; right: 10px; width: auto; top: 276px; }
+  .things { left: 28px; right: 28px; width: auto; top: 276px; }
+  .clock { position: relative; left: 0; bottom: 0; padding: 0 16px 24px; }
+  .hero[data-banner="knit"] { min-height: 600px; }
+  .bn-knit .shade { background: linear-gradient(rgba(251,241,228,.96) 0%, rgba(251,241,228,.86) 60%, rgba(251,241,228,.2) 90%); }
+}

@@ -1,0 +1,40 @@
+<!-- BANNER: window seat or Fair Isle knit. Choose which one with BANNER in data.js. -->
+<link rel="stylesheet" href="sections/banner/banner.css" />
+<header class="hero" id="top" data-banner="window">
+  <!-- window seat: the real North Shore skyline from Spanish Banks, following Vancouver time -->
+  <div class="bn bn-window" aria-hidden="true">
+    <div class="wall"></div>
+    <div class="window"><canvas id="view"></canvas><div class="glass"></div></div>
+    <div class="sill"></div>
+    <svg class="things" viewBox="0 0 600 130">
+      <rect class="s" x="40" y="46" width="16" height="84" rx="1.5" /><rect class="s" x="57" y="54" width="12" height="76" rx="1.5" />
+      <rect class="s" x="70" y="40" width="17" height="90" rx="1.5" /><rect class="s" x="88" y="50" width="12" height="80" rx="1.5" />
+      <rect class="s" x="112" y="44" width="16" height="86" rx="1.5" transform="rotate(-18 128 130)" />
+      <path class="rim" d="M40 46 h16 M57 54 h12 M70 40 h17 M88 50 h12" />
+      <path class="s" d="M165 92 h36 l-3 34 q-1 4 -5 4 h-20 q-4 0 -5 -4 z" />
+      <path class="s" d="M199 100 q15 0 14 12 q-1 11 -16 11 l1 -6 q9 0 9 -6 q0 -6 -9 -6 z" />
+      <path class="rim" d="M165 92 h36" />
+      <path class="steam" d="M176 86 q-6 -10 2 -18 q7 -8 0 -18" /><path class="steam two" d="M189 86 q6 -10 -2 -18 q-7 -8 0 -18" />
+      <path class="s" d="M262 130 C252 120 250 100 262 86 C267 80 270 74 271 66 C265 61 263 52 265 44 L268 18 L279 31 Q286 29 293 31 L304 18 L306 44 C308 52 306 61 300 66 C301 74 304 80 309 86 C321 100 320 120 312 130 Z" />
+      <path class="s tail" d="M310 128 C328 131 344 126 343 114 C342 107 335 105 332 109 C336 114 332 121 312 122 Z" />
+      <path class="rim" d="M268 18 L279 31 Q286 29 293 31 L304 18 M271 66 C267 76 262 82 260 90 M300 66 C304 76 310 82 313 90" />
+      <circle class="s" cx="430" cy="116" r="14" />
+      <path class="rim" d="M418 110 q12 -9 24 3 M420 121 q11 -10 22 0" />
+      <path d="M414 101 l44 26 M410 108 l50 17" stroke="var(--sil)" stroke-width="3" stroke-linecap="round" />
+    </svg>
+  </div>
+  <!-- Fair Isle knit -->
+  <div class="bn bn-knit" aria-hidden="true"><canvas id="knit"></canvas><div class="shade"></div></div>
+
+  <div class="hero-copy">
+    <p class="eyebrow">Computer engineering · Vancouver</p>
+    <h1 class="hero-name">Your Name</h1>
+    <p class="lede">I build things from silicon to software. Cyclist, runner, coffee person, usually found looking at the mountains.</p>
+    <div class="cta">
+      <a class="btn primary" href="#jobs">See my work ↓</a>
+      <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </div>
+  </div>
+  <div class="clock" id="clock"></div>
+</header>
+<script src="sections/banner/banner.js"></script>

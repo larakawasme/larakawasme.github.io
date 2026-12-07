@@ -1,0 +1,19 @@
+<!-- 01 · JOBS: the North Shore 3D map. Jobs come from JOBS in data.js. -->
+<link rel="stylesheet" href="sections/jobs/jobs.css" />
+<section class="sec" id="jobs">
+  <div class="sec-head">
+    <p class="eyebrow">01 · work experience</p>
+    <h2>Every internship is a North Shore climb</h2>
+    <p class="sub">Each internship is one of the North Shore&rsquo;s classic road climbs, the ones every Vancouver cyclist knows. <b>Click a climb</b> to ride it, or drag to look around.</p>
+  </div>
+  <div class="jobs-grid">
+    <div class="ns card">
+      <div class="ns-map" id="nsMap"><button class="ns-reset btn small" id="nsReset">⟲ Overview</button><span class="ns-credit">Elevation: AWS Terrain Tiles · Climbs © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</span></div>
+      <div class="ns-tabs" id="nsTabs"></div>
+    </div>
+    <article class="card job-card" id="jobCard" aria-live="polite"></article>
+  </div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="sections/jobs/climbs.js"></script>
+<script src="sections/jobs/jobs.js"></script>

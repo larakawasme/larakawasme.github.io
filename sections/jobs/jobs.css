@@ -1,0 +1,43 @@
+/* 01 · Jobs: the North Shore 3D map */
+.jobs-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr); gap: 20px; align-items: stretch; }
+.ns { padding: 10px; display: flex; flex-direction: column; min-width: 0; }
+.ns-map { position: relative; width: 100%; height: min(64vh, 520px); border-radius: 12px; overflow: hidden; background: linear-gradient(var(--sky), var(--bg)); }
+.ns-map canvas { display: block; cursor: grab; touch-action: pan-y; }
+.ns-map canvas:active { cursor: grabbing; }
+.ns-reset { position: absolute; top: 10px; left: 10px; z-index: 5; background: var(--surface); }
+.ns-label { position: absolute; left: 0; top: 0; white-space: nowrap; pointer-events: none; }
+.ns-label.job { pointer-events: auto; cursor: pointer; display: flex; flex-direction: column; align-items: center; padding: 4px 12px;
+  border-radius: 10px; background: var(--surface); border: 2px solid var(--route); color: var(--text); font: inherit; line-height: 1.2; box-shadow: var(--shadow); transition: background .2s; }
+.ns-label.job b { font-size: .85rem; }
+.ns-label.job small { font-size: .68rem; color: var(--muted); }
+.ns-label.job.on { background: var(--route); color: var(--bg); }
+.ns-label.job.on small { color: var(--bg); }
+.ns-label.faint { font: 600 .72rem "JetBrains Mono", monospace; color: var(--muted); letter-spacing: .05em; }
+.ns-label.faint.water { color: var(--ocean); }
+.ns-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
+.ns-tabs button { text-align: left; border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 10px; padding: 8px 12px; cursor: pointer; font: inherit; line-height: 1.25; }
+.ns-tabs button span { display: block; font: 600 .7rem "JetBrains Mono", monospace; color: var(--route); }
+.ns-tabs button b { display: block; font-size: .88rem; }
+.ns-tabs button small { color: var(--muted); font-size: .75rem; }
+.ns-tabs button.on { border-color: var(--route); box-shadow: inset 0 0 0 1px var(--route); }
+.job-card { padding: 24px; animation: fadein .35s; }
+.job-card h3 { font-size: 1.5rem; margin-bottom: 2px; }
+.org { color: var(--muted); margin: 0 0 12px; font-size: .95rem; }
+.points { padding-left: 20px; margin: 8px 0; }
+.points li { margin-bottom: 4px; }
+.job-nav { display: flex; gap: 8px; margin-top: 16px; }
+.job-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; }
+.job-list button { width: 100%; text-align: left; border: 1px solid var(--line); background: var(--bg); color: var(--text); padding: 10px 12px; border-radius: 10px; cursor: pointer; font: inherit; font-size: .92rem; }
+.job-list button:hover { border-color: var(--route); }
+.ns-loading { position: absolute; inset: 0; display: grid; place-items: center; font: .85rem "JetBrains Mono", monospace; color: var(--muted); }
+.ns-label.faint { text-shadow: 0 0 4px var(--bg), 0 0 8px var(--bg); }
+.trail-info { font-size: .9rem; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, var(--blush) 35%, transparent); }
+.trail-info:empty { display: none; }
+.ns-credit { position: absolute; right: 8px; bottom: 6px; z-index: 5; font-size: .65rem; color: var(--muted); background: color-mix(in srgb, var(--bg) 75%, transparent); padding: 1px 6px; border-radius: 4px; }
+
+@media (max-width: 860px) {
+  .jobs-grid { grid-template-columns: minmax(0, 1fr); }
+  .ns-map { height: 250px; }
+  .ns-label.job small { display: none; }
+  .ns-label.job { padding: 2px 9px; }
+}
