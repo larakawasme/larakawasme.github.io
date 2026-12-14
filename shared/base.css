@@ -1,39 +1,5 @@
-/* ===== Shared styles: colours, fonts, buttons, cards. Every section uses these. =====
-   Change the colours here to re-theme the whole site. */
-:root {
-  --bg: #FBF1E4;        /* Lace: page background */
-  --surface: #FFFBF4;
-  --text: #0B3A30;      /* Peacock: text */
-  --ink: #0B3A30;
-  --muted: #4E6B62;
-  --line: #E8D9C6;
-  --route: #355E58;     /* Spruce: main accent (buttons, links, highlights) */
-  --sun: #FF8F6B;       /* Coral: small highlights */
-  --coral: #FF8F6B;
-  --blush: #FDC1B4;
-  --terra: #E8913F;
-  --forest: #5F8C70;    /* Fern */
-  --sage: #9DC1A6;
-  --ocean: #4F9691;
-  --sea: #72B0AB;
-  --sky: #E4EEE8;
-  --m-back: #BCD3C8;
-  --m-front: #5F8C70;
-  --water: #72B0AB;
-  --shadow: 0 8px 26px rgba(11, 58, 48, .08);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0E1F1B; --surface: #152A25; --text: #F3EADC; --ink: #F3EADC; --muted: #A9BFB5; --line: #28403A;
-    --route: #9DC1A6; --forest: #9DC1A6; --ocean: #72B0AB; --sky: #16302A; --m-back: #2B4A42; --water: #2C5F66;
-    --shadow: 0 8px 26px rgba(0, 0, 0, .4);
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0E1F1B; --surface: #152A25; --text: #F3EADC; --ink: #F3EADC; --muted: #A9BFB5; --line: #28403A;
-  --route: #9DC1A6; --forest: #9DC1A6; --ocean: #72B0AB; --sky: #16302A; --m-back: #2B4A42; --water: #2C5F66;
-  --shadow: 0 8px 26px rgba(0, 0, 0, .4);
-}
+/* ===== Shared styles: fonts, buttons, cards and layout. Every section uses these.
+   The colours live in shared/colours.css. */
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 70px; }
@@ -76,3 +42,9 @@ body { transition: opacity .25s; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ===== Coral accents ===== */
+/* a small coral dot before each section label */
+.sec-head .eyebrow::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); margin-right: 8px; vertical-align: 1px; }
+/* a soft coral highlighter stroke under one word in a title: wrap the word in <span class="hl"> */
+.hl { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--coral) 55%, transparent) 62%, color-mix(in srgb, var(--coral) 55%, transparent) 92%, transparent 92%); padding: 0 .06em; }

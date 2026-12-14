@@ -35,53 +35,68 @@ const JOBS = [
 
 /* ---------- 02 · PROJECTS: shown as an activity feed, like Strava ----------
    Newest first. To add a project, copy one { ... } block, paste it at the top, and edit it.
+   dates: when you worked on it, e.g. "Jan 2025 – May 2025", or "Sep 2026 – now" if it's ongoing.
    type:  any word, e.g. "Hardware", "Embedded", "Software". Each type gets its own filter button.
    stats: up to 3 [label, value] pairs. If one is called "Hours", it's added to your total hours.
    pr:    your proudest result, shown with a trophy. Leave it as "" to hide it.
-   log:   the steps you took, shown as "build splits".
    video: put a short .mp4 (under ~10 MB) in a "videos" folder and write e.g. "videos/cpu.mp4".
-          Leave it as "" to show a placeholder. */
-const ME = { name: "Your Name", initials: "YN" };
-
+          Leave it as "" to show a placeholder.
+   more:  the write-up people see when they press "More". A list of paragraphs and images, in order:
+            "A paragraph of text, in quotes.",
+            { image: "images/my-photo.jpg", caption: "Optional caption" },
+            "Another paragraph.",
+          Put your images in an "images" folder. Write as much or as little as you like. */
 const PROJECTS = [
   {
-    name: "Smart Brake Light", type: "Hardware", icon: "🔴", date: "Oct 2026",
+    name: "Smart Brake Light", type: "Hardware", icon: "🔴", dates: "Aug 2026 – Oct 2026",
     desc: "Rear light that brightens when you brake, using an accelerometer and a tiny microcontroller.",
     stats: [["Hours", "70"], ["Weight", "28 g"], ["Rating", "IP65"]],
     pr: "Detects braking in 40 ms",
-    log: ["Logged accelerometer data on rides", "Brake detection algorithm", "3D-printed waterproof case", "Field tests in the Vancouver rain"],
+    more: [
+      "Write about this project here: why you built it, how it works, and what was hard.",
+      "Add more paragraphs, or images like the one below, as you need.",
+      // { image: "images/brake-light.jpg", caption: "The first working prototype" },
+    ],
     tags: ["C", "ATtiny", "Fusion 360"], code: "https://github.com/your-username/brake-light", video: "",
   },
   {
-    name: "Ride Data Dashboard", type: "Software", icon: "📈", date: "Jul 2026",
+    name: "Ride Data Dashboard", type: "Software", icon: "📈", dates: "May 2026 – Jul 2026",
     desc: "Web app that reads GPX files and draws climbs as interactive elevation profiles.",
     stats: [["Hours", "60"], ["Rides", "180"], ["Users", "25"]],
     pr: "Parses a 100 km ride in 0.3 s",
-    log: ["GPX parser", "Climb detection", "D3 elevation charts", "Shared it with my cycling club"],
+    more: [
+      "Write about this project here: why you built it, how it works, and what was hard.",
+    ],
     tags: ["Python", "FastAPI", "D3.js"], code: "https://github.com/your-username/ride-dash", video: "",
   },
   {
-    name: "Tiny RTOS Scheduler", type: "Embedded", icon: "⚙️", date: "Apr 2026",
+    name: "Tiny RTOS Scheduler", type: "Embedded", icon: "⚙️", dates: "Feb 2026 – Apr 2026",
     desc: "Preemptive scheduler for ARM Cortex-M with context switching in assembly and a UART shell.",
     stats: [["Hours", "45"], ["Lines", "1.8k"], ["Switch", "1.2 µs"]],
     pr: "Context switch in 1.2 µs",
-    log: ["Context switch in assembly", "Round-robin scheduling", "Semaphores", "UART shell"],
+    more: [
+      "Write about this project here: why you built it, how it works, and what was hard.",
+    ],
     tags: ["C", "ARM asm"], code: "https://github.com/your-username/rtos", video: "",
   },
   {
-    name: "STM32 Bike Computer", type: "Hardware", icon: "📟", date: "Feb 2026",
+    name: "STM32 Bike Computer", type: "Hardware", icon: "📟", dates: "Oct 2025 – Feb 2026",
     desc: "DIY cycling computer reading speed and cadence over BLE, with a low-power e-ink display.",
     stats: [["Hours", "120"], ["PCB revs", "3"], ["Battery", "40 h"]],
     pr: "Sleep current down to 8 µA",
-    log: ["Breadboard prototype", "First PCB (it didn't work)", "PCB rev 3 + BLE", "Rode 500 km up the North Shore with it"],
+    more: [
+      "Write about this project here: why you built it, how it works, and what was hard.",
+    ],
     tags: ["C", "STM32", "BLE", "KiCad"], code: "https://github.com/your-username/bike-computer", video: "",
   },
   {
-    name: "Pipelined RISC-V CPU", type: "Hardware", icon: "🧠", date: "Dec 2025",
+    name: "Pipelined RISC-V CPU", type: "Hardware", icon: "🧠", dates: "Sep 2025 – Dec 2025",
     desc: "5-stage RV32I core in SystemVerilog with hazard detection and forwarding, running on an FPGA.",
     stats: [["Hours", "200"], ["Tests", "340"], ["Fmax", "85 MHz"]],
     pr: "CPI of 1.12 on the benchmark suite",
-    log: ["Single-cycle version working", "Split into 5 pipeline stages", "Hazard unit + forwarding", "Running on the FPGA"],
+    more: [
+      "Write about this project here: why you built it, how it works, and what was hard.",
+    ],
     tags: ["SystemVerilog", "FPGA", "cocotb"], code: "https://github.com/your-username/riscv", video: "",
   },
 ];

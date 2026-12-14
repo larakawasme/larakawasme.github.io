@@ -1,0 +1,56 @@
+/* =====================================================================
+   COLOUR PALETTE: every colour on the site comes from here.
+   Change a value below and it changes everywhere that colour is used.
+   Greens lead, Spruce is the main accent, coral and blush are small highlights.
+   ===================================================================== */
+
+:root {
+  /* ---- Page ---- */
+  --bg: #F0F1F4;        /* Lilac grey: page background */
+  --surface: #FFFFFF;   /* cards and panels */
+  --line: #DFE1E8;      /* dividers and card edges */
+  --shadow: 0 8px 26px rgba(11, 58, 48, .08);
+
+  /* ---- Text ---- */
+  --text: #0B3A30;      /* Peacock: main text */
+  --ink: #0B3A30;       /* same as text (used by the knit banner) */
+  --muted: #4E6B62;     /* softer text: descriptions, small labels */
+
+  /* ---- Greens ---- */
+  --route: #355E58;     /* Spruce: MAIN ACCENT (buttons, active filters, labels) */
+  --forest: #5F8C70;    /* Fern: tags, map land */
+  --sage: #9DC1A6;      /* Sage: soft green fills */
+
+  /* ---- Water ---- */
+  --sea: #72B0AB;       /* Sea: water touches */
+  --ocean: #4F9691;     /* darker sea: run charts, water labels */
+  --water: #72B0AB;     /* Howe Sound on the Sea-to-Sky */
+
+  /* ---- Warm highlights (use a little) ---- */
+  --coral: #FF8F6B;     /* Coral: underlines, dots, card top lines, map trails */
+  --sun: #FF8F6B;       /* same as coral (the Sea-to-Sky stop you're at, stars) */
+  --blush: #FDC1B4;     /* Blush: trophy lines, soft highlight boxes */
+  --terra: #E8913F;     /* Terracotta: spare warm accent */
+
+  /* ---- Scenery (map and Sea-to-Sky backgrounds) ---- */
+  --sky: #E4EEE8;       /* behind the 3D map */
+  --m-back: #BCD3C8;    /* far mountains on the Sea-to-Sky */
+  --m-front: #5F8C70;
+}
+
+/* ---- Dark mode (when the visitor's computer is set to dark, or they press ◐) ---- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1F1B; --surface: #152A25; --line: #28403A; --shadow: 0 8px 26px rgba(0, 0, 0, .4);
+    --text: #F3EADC; --ink: #F3EADC; --muted: #A9BFB5;
+    --route: #9DC1A6; --forest: #9DC1A6; --ocean: #72B0AB;
+    --sky: #16302A; --m-back: #2B4A42; --water: #2C5F66;
+  }
+}
+/* (the same dark colours again, for when someone presses the ◐ button) */
+:root[data-theme="dark"] {
+  --bg: #0E1F1B; --surface: #152A25; --line: #28403A; --shadow: 0 8px 26px rgba(0, 0, 0, .4);
+  --text: #F3EADC; --ink: #F3EADC; --muted: #A9BFB5;
+  --route: #9DC1A6; --forest: #9DC1A6; --ocean: #72B0AB;
+  --sky: #16302A; --m-back: #2B4A42; --water: #2C5F66;
+}

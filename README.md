@@ -13,7 +13,8 @@ index.html            ← the page, top to bottom: one line per section
 data.js               ← ALL the words and content (jobs, projects, clubs, runs, books)
 preview.command       ← double-click to preview the site on your Mac
 shared/
-  base.css            ← colours, fonts, buttons, cards (used by every section)
+  colours.css         ← the colour palette (every colour on the site)
+  base.css            ← fonts, buttons, cards (used by every section)
   loader.js           ← puts the sections into the page (no need to edit)
 sections/
   nav/                ← the bar at the top + dark mode button
@@ -39,13 +40,13 @@ Inside each section folder:
 | I want to… | Edit this |
 |---|---|
 | Change my jobs, projects, clubs, runs or books | `data.js` |
-| Change the name and initials on project cards | `ME` in `data.js` |
 | Add a project video | put the `.mp4` in a `videos` folder, then set `video` for that project in `data.js` |
+| Write more about a project (paragraphs and pictures) | `more` for that project in `data.js`; put pictures in an `images` folder |
 | Change a section's heading or intro text | that section's `.html` file |
 | Change my email / GitHub / LinkedIn links | `sections/contact/contact.html` |
 | Change my name and intro at the top | `sections/banner/banner.html` |
 | Switch the banner (window ↔ knit) | `BANNER` at the top of `data.js` |
-| Change the site's colours | the top of `shared/base.css` |
+| Change the site's colours | `shared/colours.css` |
 | Reorder or hide a section | move or delete its line in `index.html` |
 | Add a new section | copy a folder in `sections/`, rename it, add a line in `index.html` |
 
