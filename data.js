@@ -155,3 +155,11 @@ const BOOKS = [
   { title: "What I'm reading now", author: "Author", color: "#6b4f8a", rating: 0, current: true,
     take: "Currently on the nightstand." },
 ];
+
+
+const HOBBIES = [
+  { title: "Diamond Head @ Garibaldi",  caption: "Hiking",   note: "Exploring BC mountains", img: "shared/photos/hiking.jpg", emoji: "🏃", tilt: -4 },
+  { title: "Cat Hat",  caption: "A little winter hat",  note: "Made this hat for my cat that was promptly removed", img: "shared/photos/crochet_hat.jpg", emoji: "📚", tilt: 3 },
+  { title: "Vancouver to Whistler",  caption: "Cycling", note: "Taken during 120km ride to Whistler", img: "shared/photos/cycling.jpg", emoji: "🚴", tilt: -2 },
+  { title: "Knitting",  caption: "Knitting with supervision", note: "Knitting a scarf while being monitored", img: "shared/photos/knitting_scarf.jpg", emoji: "🚴", tilt: -2 },
+];
