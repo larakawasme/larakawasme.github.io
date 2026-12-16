@@ -37,6 +37,77 @@
 @keyframes steam { 0% { opacity: 0; transform: translateY(8px); } 25% { opacity: .9; } 100% { opacity: 0; transform: translateY(-34px); } }
 .tail { transform-origin: 314px 124px; animation: tail 6s ease-in-out infinite; }
 @keyframes tail { 0%, 70%, 100% { transform: rotate(0deg); } 78% { transform: rotate(-9deg); } 86% { transform: rotate(4deg); } }
+
+/* ---- the cat's four poses (banner.js sets data-pose on the banner from the Vancouver time) ----
+   dawn = stretch, day = sit (looking out), sunset = swat (hits the cup), night = sleep */
+.cat { opacity: 0; transition: opacity .8s ease; pointer-events: none; }
+.hero:not([data-pose]) .cat-sit,
+.hero[data-pose="sit"] .cat-sit, .hero[data-pose="swat"] .cat-sit,
+.hero[data-pose="stretch"] .cat-stretch,
+.hero[data-pose="sleep"] .cat-sleep { opacity: 1; }
+
+/* sunset: the cat leans toward the cup, swings its paw out from the shoulder in an arc, hits the cup,
+   then settles back. The cup wobbles. One cycle every 8 seconds. */
+.paw { transform-origin: 274px 94px; transform: rotate(-88deg); }     /* hangs down, hidden against the body */
+.sitter { transform-origin: 287px 130px; }
+.hero[data-pose="swat"] .paw { animation: swat 8s ease-in-out infinite; }
+@keyframes swat {
+  0%, 8% { transform: rotate(-88deg); }
+  12% { transform: rotate(-40deg); }                /* paw lifts */
+  15% { transform: rotate(-6deg); }                 /* the hit */
+  23% { transform: rotate(-4deg); }
+  34%, 100% { transform: rotate(-88deg); }          /* back down */
+}
+.hero[data-pose="swat"] .sitter { animation: lean 8s ease-in-out infinite; }
+@keyframes lean {
+  0%, 6% { transform: translateX(0) rotate(0deg); }
+  14%, 24% { transform: translateX(-14px) rotate(-3deg); }
+  36%, 100% { transform: translateX(0) rotate(0deg); }
+}
+.mug { transform-box: fill-box; transform-origin: 50% 100%; }
+.hero[data-pose="swat"] .mug { animation: wobble 8s ease-out infinite; }
+@keyframes wobble {
+  0%, 15.5% { transform: rotate(0deg); }
+  18% { transform: rotate(-11deg); }
+  23% { transform: rotate(7deg); }
+  29% { transform: rotate(-4.5deg); }
+  35% { transform: rotate(2.6deg); }
+  41% { transform: rotate(-1.3deg); }
+  47% { transform: rotate(.6deg); }
+  53%, 100% { transform: rotate(0deg); }
+}
+.hero[data-pose="swat"] .tail { animation-duration: 2.4s; }   /* a mischievous tail */
+
+/* dawn: front paws reach forward, back arches, then it gathers up again */
+.stretch-all { transform-origin: 336px 130px; }
+.hero[data-pose="stretch"] .stretch-all { animation: stretch 7s ease-in-out infinite; }
+@keyframes stretch {
+  0%, 100% { transform: scale(.98, 1.03); }
+  50% { transform: scale(1.03, .985); }
+}
+.fore { transform-origin: 276px 112px; }
+.hero[data-pose="stretch"] .fore { animation: reach 7s ease-in-out infinite; }
+@keyframes reach {
+  0%, 100% { transform: translateX(4px) rotate(-1.5deg); }
+  50% { transform: translateX(-4px) rotate(1.5deg); }
+}
+.tail-up { transform-origin: 332px 74px; }
+.hero[data-pose="stretch"] .tail-up { animation: tailup 3.2s ease-in-out infinite; }
+@keyframes tailup { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+
+/* night: curled up, breathing slowly, a few z's drifting up */
+.mound { transform-origin: 288px 130px; }
+.hero[data-pose="sleep"] .mound { animation: breathe 4.2s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 1.05); } }
+.things .zzz { fill: #dfe9ec; font: italic 500 20px var(--font-head); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.hero[data-pose="sleep"] .zzz { animation: zzz 4.8s ease-in infinite; }
+.hero[data-pose="sleep"] .zzz.b { animation-delay: 1.6s; }
+.hero[data-pose="sleep"] .zzz.c { animation-delay: 3.2s; }
+@keyframes zzz {
+  0% { opacity: 0; transform: translate(0, 6px) scale(.8); }
+  20% { opacity: .9; }
+  100% { opacity: 0; transform: translate(12px, -28px) scale(1.2); }
+}
 .hero[data-banner="window"] .btn:not(.primary) { color: var(--txt); border-color: var(--txt); }
 .hero[data-banner="window"] .btn.primary { background: #355E58; border-color: #355E58; color: #FBF1E4; }
 .clock { display: none; position: absolute; z-index: 6; left: clamp(16px, 6vw, 96px); bottom: 24px; gap: 6px; align-items: center; flex-wrap: wrap; font: 500 1.1rem var(--font-mono); color: var(--txt); }

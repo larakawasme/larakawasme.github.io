@@ -7,17 +7,68 @@
     <div class="window"><canvas id="view"></canvas><div class="glass"></div></div>
     <div class="sill"></div>
     <svg class="things" viewBox="0 0 600 130">
+      <!-- books -->
       <rect class="s" x="40" y="46" width="16" height="84" rx="1.5" /><rect class="s" x="57" y="54" width="12" height="76" rx="1.5" />
       <rect class="s" x="70" y="40" width="17" height="90" rx="1.5" /><rect class="s" x="88" y="50" width="12" height="80" rx="1.5" />
       <rect class="s" x="112" y="44" width="16" height="86" rx="1.5" transform="rotate(-18 128 130)" />
       <path class="rim" d="M40 46 h16 M57 54 h12 M70 40 h17 M88 50 h12" />
-      <path class="s" d="M165 92 h36 l-3 34 q-1 4 -5 4 h-20 q-4 0 -5 -4 z" />
-      <path class="s" d="M199 100 q15 0 14 12 q-1 11 -16 11 l1 -6 q9 0 9 -6 q0 -6 -9 -6 z" />
-      <path class="rim" d="M165 92 h36" />
-      <path class="steam" d="M176 86 q-6 -10 2 -18 q7 -8 0 -18" /><path class="steam two" d="M189 86 q6 -10 -2 -18 q-7 -8 0 -18" />
-      <path class="s" d="M262 130 C252 120 250 100 262 86 C267 80 270 74 271 66 C265 61 263 52 265 44 L268 18 L279 31 Q286 29 293 31 L304 18 L306 44 C308 52 306 61 300 66 C301 74 304 80 309 86 C321 100 320 120 312 130 Z" />
-      <path class="s tail" d="M310 128 C328 131 344 126 343 114 C342 107 335 105 332 109 C336 114 332 121 312 122 Z" />
-      <path class="rim" d="M268 18 L279 31 Q286 29 293 31 L304 18 M271 66 C267 76 262 82 260 90 M300 66 C304 76 310 82 313 90" />
+
+      <!-- coffee cup (wobbles at sunset when the cat hits it) -->
+      <g class="mug">
+        <path class="s" d="M165 92 h36 l-3 34 q-1 4 -5 4 h-20 q-4 0 -5 -4 z" />
+        <path class="s" d="M199 100 q15 0 14 12 q-1 11 -16 11 l1 -6 q9 0 9 -6 q0 -6 -9 -6 z" />
+        <path class="rim" d="M165 92 h36" />
+        <path class="steam" d="M176 86 q-6 -10 2 -18 q7 -8 0 -18" /><path class="steam two" d="M189 86 q6 -10 -2 -18 q-7 -8 0 -18" />
+      </g>
+
+      <!-- the cat. Only one pose is visible at a time (banner.js sets data-pose on the banner):
+           stretch = dawn, sit = daytime, swat = sunset (sitting, paw hits the cup), sleep = night -->
+
+      <!-- SITTING (day) and SWAT (sunset): same cat. At sunset it leans toward the cup and swings its paw. -->
+      <g class="cat cat-sit">
+        <g class="sitter">
+          <path class="s" d="M262 130 C252 120 250 100 262 86 C267 80 270 74 271 66 C265 61 263 52 265 44 L268 18 L279 31 Q286 29 293 31 L304 18 L306 44 C308 52 306 61 300 66 C301 74 304 80 309 86 C321 100 320 120 312 130 Z" />
+          <path class="s tail" d="M310 128 C328 131 344 126 343 114 C342 107 335 105 332 109 C336 114 332 121 312 122 Z" />
+          <path class="rim" d="M268 18 L279 31 Q286 29 293 31 L304 18 M271 66 C267 76 262 82 260 90 M300 66 C304 76 310 82 313 90" />
+          <!-- forearm and paw, drawn reaching out; it hangs down along the body until the swat -->
+          <path class="s paw" d="M274 88 C262 87 250 89 242 92 C235 93 229 95 227 100 C225 105 229 109 234 108 C241 107 248 101 256 100 C263 99 270 100 274 101 Z" />
+        </g>
+      </g>
+
+      <!-- STRETCH (dawn): traced from a reference outline (drawn facing right, mirrored here).
+           Big rounded rump, back sloping down to the shoulders, low head, front legs reaching out flat. -->
+      <g class="cat cat-stretch">
+        <g class="stretch-all">
+          <g transform="translate(345 130) scale(-0.3 0.3) translate(-105 -385)">
+            <g class="tail-up">
+              <path class="s" d="M120 185 C116 135 140 92 172 66 C204 40 252 28 290 48 C318 62 328 95 316 106 C306 114 296 100 292 90 C284 70 258 62 236 72 C214 82 205 100 205 125 L200 170 Z" />
+            </g>
+            <path class="s" d="M108 250 C100 195 110 150 135 115 L197 112 C230 122 262 160 285 205 C305 242 330 258 360 268 L384 332 C362 322 336 312 300 305 C268 300 238 300 212 298 C218 318 224 340 222 362 C234 366 242 376 238 385 L158 385 C154 372 162 354 160 336 C140 320 112 290 108 250 Z" />
+            <path d="M376 324 L520 372" style="fill:none;stroke:var(--sil);stroke-width:26;stroke-linecap:round" />
+            <path d="M392 306 L470 336" style="fill:none;stroke:var(--sil);stroke-width:18;stroke-linecap:round" />
+            <ellipse class="s" cx="398" cy="272" rx="52" ry="46" />
+            <path class="s" d="M358 254 L370 188 L416 232 Z M404 228 L442 194 L448 256 Z" />
+            <path class="rim" style="stroke-width:5" d="M197 112 C230 122 262 160 285 205 C305 242 330 258 352 262" />
+          </g>
+        </g>
+      </g>
+
+      <!-- SLEEP (night): curled up in a ball, breathing slowly -->
+      <g class="cat cat-sleep">
+        <g class="mound">
+          <path class="s" d="M246 130 C244 108 262 90 288 88 C314 86 332 104 328 130 Z" />
+          <ellipse class="s" cx="258" cy="112" rx="15" ry="12" />
+          <path class="s" d="M247 104 L249 90 L259 99 Z M259 99 L268 89 L270 102 Z" />
+          <path class="s" d="M322 124 C337 123 343 112 339 103 C337 98 331 100 332 105 C334 111 330 116 322 116 Z" />
+          <path class="rim" d="M258 100 C266 92 282 89 298 91 C314 94 324 106 325 118" />
+          <path class="rim" d="M324 119 C306 128 272 128 252 122" />
+        </g>
+        <text class="zzz" x="262" y="84">z</text>
+        <text class="zzz b" x="262" y="84">z</text>
+        <text class="zzz c" x="262" y="84">z</text>
+      </g>
+
+      <!-- crochet ball -->
       <circle class="s" cx="430" cy="116" r="14" />
       <path class="rim" d="M418 110 q12 -9 24 3 M420 121 q11 -10 22 0" />
       <path d="M414 101 l44 26 M410 108 l50 17" stroke="var(--sil)" stroke-width="3" stroke-linecap="round" />
@@ -30,7 +81,7 @@
     <h1 class="hero-name">Lara Kawasme</h1>
     <p class="eyebrow">Computer Engineering <br>University of British Columbia</p>
     <p class="lede"> I enjoy building projects that interact with the real world through hardware and firmware. When I'm not building, I like being outside or reading with a cup of coffee. </p>
-    <div class="cta"> 
+    <div class="cta">
       <a class="btn primary" href="#jobs">See my work ↓</a>
       <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
     </div>

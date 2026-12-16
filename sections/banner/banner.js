@@ -6,8 +6,8 @@ const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const toHex = (c) => "#" + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
 const mix = (a, b, t) => toHex(hex(a).map((v, i) => v + (hex(b)[i] - v) * t));
 const shade = (h, t) => (t > 0 ? mix(h, "#ffffff", t) : mix(h, "#000000", -t));
-
-
+ 
+ 
 /* ======================= 1 · FAIR ISLE ======================= */
 function startKnit() {
   const cv = document.getElementById("knit"), ctx = cv.getContext("2d");
@@ -47,7 +47,7 @@ function startKnit() {
     }
     return rows.reverse().map((r) => r.slice(0, cols)); // bottom row first
   }
-
+ 
   const STW = 18, STH = 15, sprites = {};
   function sprite(color, v) {
     const key = color + v;
@@ -68,7 +68,7 @@ function startKnit() {
     }
     return (sprites[key] = s);
   }
-
+ 
   let W, H, chart = [], start = 0;
   function build() {
     const d = Math.min(devicePixelRatio, 2); W = cv.clientWidth; H = cv.clientHeight;
@@ -98,7 +98,7 @@ function startKnit() {
   new ResizeObserver(() => { build(); draw(chart.length); }).observe(cv);
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { start = performance.now(); requestAnimationFrame(run); o.disconnect(); } }, { threshold: 0.3 }).observe(cv);
 }
-
+ 
 /* ======================= 3 · WINDOW SEAT (real North Shore skyline, real Vancouver time) ======================= */
 function startWindow() {
   const banner = document.getElementById("top"), cv = document.getElementById("view"), ctx = cv.getContext("2d"), clock = document.getElementById("clock");
@@ -124,7 +124,7 @@ function startWindow() {
   clock.innerHTML = `<span id="vt"></span>` + PRESETS.map(([l, h]) => `<button data-h="${h}">${l}</button>`).join("");
   clock.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { forced = b.dataset.h === "null" ? null : +b.dataset.h; clock.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); }));
   clock.querySelector("button").classList.add("on");
-
+ 
   /* ---- the real skyline seen from Spanish Banks, computed from elevation data ---- */
   const VIEW = { lat: 49.2772, lon: -123.2065, h: 6 };        // standing on Spanish Banks, looking north
   const AZ0 = -14, AZ1 = 62, N = 320;                           // left edge ≈ Cypress/Hollyburn, right edge ≈ Seymour
@@ -159,13 +159,13 @@ function startWindow() {
       sky = out;
     } catch (e) { sky = null; }
   })();
-
+ 
   let W, H, stars = [];
   let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   function size() { const dp = Math.min(devicePixelRatio, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dp; cv.height = H * dp; ctx.setTransform(dp, 0, 0, dp, 0, 0); seed = 7; stars = Array.from({ length: 90 }, () => [rnd(), rnd() * 0.45, rnd()]); }
   new ResizeObserver(size).observe(cv); size();
   const lum = (h) => { const [r, g, b] = hex(h); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; };
-
+ 
   // a pod of orcas: bull (tall straight fin), two females, a calf
   const POD = [
     { dx: 0, s: 1.15, fin: 1.9, curve: 0.05, delay: 0 },
@@ -185,22 +185,25 @@ function startWindow() {
     ctx.bezierCurveTo(x + L * 0.25, wl - back * 0.95, x + L * 0.4, wl - back * 0.5, x + L * 0.5, wl);
     ctx.closePath(); ctx.fill();
   }
-
+ 
   (function frame(now) {
     requestAnimationFrame(frame);
     const vn = vanNow(), h = forced ?? vn.h, winter = vn.month >= 11 || vn.month <= 4;
+    // the cat's pose follows the time: stretching at dawn, looking out by day, hitting the cup at sunset, asleep at night
+    const pose = h >= 5 && h < 8.5 ? "stretch" : h >= 8.5 && h < 16.5 ? "sit" : h >= 16.5 && h < 20 ? "swat" : "sleep";
+    if (banner.dataset.pose !== pose) banner.dataset.pose = pose;
     const [skyT, skyB, mtn, sea, wall, light] = palette(h);
     const night = h < 5.5 || h > 21 ? 1 : h < 7 ? 1 - (h - 5.5) / 1.5 : h > 19.5 ? (h - 19.5) / 1.5 : 0;
     banner.style.setProperty("--wall", wall); banner.style.setProperty("--light", light);
     banner.style.setProperty("--frame", mix("#FBF1E4", wall, 0.35 + night * 0.35));
     banner.style.setProperty("--sil", mix("#0B3A30", "#000000", 0.35 + night * 0.3));
     const textColor = lum(wall) < 0.55 ? "#FFFFFF" : "#17352F";
-
+ 
     banner.style.setProperty("--txt", textColor);
     banner.style.setProperty("color", textColor); 
     const vt = document.getElementById("vt");
     if (vt) { const hh = Math.floor(h), mm = Math.floor((h - hh) * 60); vt.textContent = `Vancouver ${((hh + 11) % 12) + 1}:${String(mm).padStart(2, "0")} ${hh < 12 ? "am" : "pm"} · `; }
-
+ 
     const hz = H * 0.66;
     let g = ctx.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, skyT); g.addColorStop(1, skyB);
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, hz);
@@ -212,7 +215,7 @@ function startWindow() {
     g = ctx.createRadialGradient(sx, sy, 0, sx, sy, H * 0.5); g.addColorStop(0, sunCol + "cc"); g.addColorStop(0.08, sunCol + "55"); g.addColorStop(1, sunCol + "00");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, hz);
     ctx.fillStyle = sunCol; ctx.beginPath(); ctx.arc(sx, sy, Math.max(7, H * 0.028), 0, Math.PI * 2); ctx.fill();
-
+ 
     // mountains: far ranges paler (haze), near slopes darker and greener
     const F = H * 3.2;                                   // vertical scale (gently exaggerated, like the eye sees it)
     const layers = sky || [0.06, 0.045, 0.02].map((base, li) => ({ ang: Float32Array.from({ length: N }, (_, i) => base * (0.6 + 0.4 * Math.sin(i / 30 + li))), top: new Float32Array(N) }));
@@ -233,7 +236,7 @@ function startWindow() {
       const hg = ctx.createLinearGradient(0, hz - H * 0.06, 0, hz); hg.addColorStop(0, skyB + "00"); hg.addColorStop(1, skyB + "44");
       ctx.fillStyle = hg; ctx.fillRect(0, hz - H * 0.06, W, H * 0.06);
     });
-
+ 
     // water, with light on it
     g = ctx.createLinearGradient(0, hz, 0, H); g.addColorStop(0, mix(sea, skyB, 0.35)); g.addColorStop(1, mix(sea, "#000000", 0.25));
     ctx.fillStyle = g; ctx.fillRect(0, hz, W, H - hz);
@@ -245,7 +248,7 @@ function startWindow() {
       ctx.fillRect(xs, y, len, 1 + near * 1.5);
     }
     ctx.globalAlpha = 1;
-
+ 
     // the pod travels slowly; each orca surfaces in turn, then they all dive
     const cyc = 22, t = (now / 1000) % cyc;
     const wl = hz + (H - hz) * 0.36, base = H * 0.034, podX = W * (0.18 + 0.5 * (t / cyc));
@@ -269,9 +272,10 @@ function startWindow() {
     });
   })(performance.now());
 }
-
+ 
 const q = new URLSearchParams(location.search).get("banner");
 const choice = q === "knit" || q === "window" ? q : typeof BANNER !== "undefined" && BANNER === "knit" ? "knit" : "window";
 document.getElementById("top").dataset.banner = choice;
 choice === "knit" ? startKnit() : startWindow();
 })();
+ 
