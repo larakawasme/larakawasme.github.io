@@ -1,0 +1,29 @@
+<!-- 04 · HOBBIES: run log and bookshelf. Runs and books come from RUNS and BOOKS in data.js. -->
+<link rel="stylesheet" href="sections/hobbies/hobbies.css" />
+<section class="sec" id="hobbies">
+  <div class="sec-head">
+    <p class="eyebrow">04 · off the bike</p>
+    <h2><span class="hl">Rest days</span> (sort of)</h2>
+    <p class="sub">When I'm not riding, I'm running or reading.</p>
+  </div>
+  <div class="hobbies">
+    <article class="card run">
+      <h3>🏃 Run log</h3>
+      <p class="muted">My regular Vancouver runs, drawn to the same scale. Pick one and watch it.</p>
+      <div class="run-tabs" id="runTabs"></div>
+      <div class="run-chart">
+        <svg id="runSvg" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <span class="run-dot" id="runDot">🏃</span>
+        <span class="run-axis top">1,200 m</span><span class="run-axis bottom">sea level</span>
+      </div>
+      <div class="run-info" id="runInfo" aria-live="polite"></div>
+    </article>
+    <article class="card read">
+      <h3>📚 Bookshelf</h3>
+      <p class="muted">Books that shaped how I think about engineering and endurance. Pull one off the shelf.</p>
+      <div class="shelf" id="shelf"></div>
+      <div class="book-info" id="bookInfo" aria-live="polite"></div>
+    </article>
+  </div>
+</section>
+<script src="sections/hobbies/hobbies.js"></script>
