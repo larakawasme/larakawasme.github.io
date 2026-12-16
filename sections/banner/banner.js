@@ -7,6 +7,10 @@ const toHex = (c) => "#" + c.map((v) => Math.round(Math.max(0, Math.min(255, v))
 const mix = (a, b, t) => toHex(hex(a).map((v, i) => v + (hex(b)[i] - v) * t));
 const shade = (h, t) => (t > 0 ? mix(h, "#ffffff", t) : mix(h, "#000000", -t));
  
+const bgColor = getComputedStyle(document.documentElement)
+  .getPropertyValue("--bg")
+  .trim();
+
  
 /* ======================= 1 · FAIR ISLE ======================= */
 function startKnit() {
@@ -197,7 +201,7 @@ function startWindow() {
     banner.style.setProperty("--wall", wall); banner.style.setProperty("--light", light);
     banner.style.setProperty("--frame", mix("#FBF1E4", wall, 0.35 + night * 0.35));
     banner.style.setProperty("--sil", mix("#0B3A30", "#000000", 0.35 + night * 0.3));
-    const textColor = lum(wall) < 0.55 ? "#FFFFFF" : "#17352F";
+    const textColor = lum(wall) < 0.55 ? bgColor : "#17352F";
  
     banner.style.setProperty("--txt", textColor);
     banner.style.setProperty("color", textColor); 
