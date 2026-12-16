@@ -14,10 +14,15 @@ const BANNER = "window";
    To choose a specific climb, add a line like:  mountain: "Lynn Valley",            */
 const JOBS = [
   {
-    role: "Hardware Test Intern", org: "Company One", when: "May – Aug 2025",
-    summary: "My first internship: validating circuit boards before they went to manufacturing.",
-    points: ["Automated board bring-up tests in Python", "Built a test fixture that cut testing time by half", "Wrote clear bug reports for the hardware team"],
-    skills: ["Python", "Test fixtures", "Oscilloscope"],
+    role: "Research Assistant", org: "TRIUMF", when: "January 2023 - August 2023",
+    summary: "As part of the TRINAT group, I designed and validated circuit boards to improve electronics used in experiments investigating properties of neutrino particles. You can check out my research poster here",
+
+    poster: "shared/documents/Kawasme-TRIUMF-Poster.pdf",
+    points: ["Increased precision of experimental measurements by designing Printed Circuit Boards (PCBs) in Altium, reducing scintillator detector pulse risetimes by 10x to improve measurement precision", "Validated hardware performance against SPICE circuit simulations using oscilloscope captures to ensure functionality", "Processed and analyzed collected results in Python"],
+
+    //"Developed test plans, designed test fixtures, and created experimental setups to ensure reliable and repeatable hardware validation."
+
+    skills: ["PCB Design", "Altium", "Oscilloscope", "LTSpice Circuit Simulation", "Test fixtures"],
   },
   {
     role: "Firmware Intern", org: "Company Two", when: "Jan – Apr 2026",

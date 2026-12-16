@@ -71,6 +71,11 @@
       card.innerHTML = `<p class="eyebrow">🚴 ${j._m.climb || j._m.name}</p>
         <h3>${j.role}</h3><p class="org">${j.org} · ${j.when}</p>
         <p>${j.summary}</p>
+        ${j.poster ? `
+          <a href="${j.poster}" target="_blank" rel="noopener" class="poster-link">
+            📄 View Research Poster ↗
+          </a>
+        ` : ""}
         <ul class="points">${j.points.map((p) => `<li>${p}</li>`).join("")}</ul>
         <div class="chips">${j.skills.map((s) => `<span>${s}</span>`).join("")}</div>
         <p class="trail-info" id="trailInfo"></p>
