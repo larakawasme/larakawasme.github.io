@@ -71,13 +71,18 @@
       card.innerHTML = `<p class="eyebrow">🚴 ${j._m.climb || j._m.name}</p>
         <h3>${j.role}</h3><p class="org">${j.org} · ${j.when}</p>
         <p>${j.summary}</p>
+        ${j.paper ? `
+        <a href="${j.paper}" target="_blank" rel="noopener" class="paper-link">
+          📄 View Co-Authored Papers ↗
+        </a>
+      ` : ""}
         ${j.poster ? `
           <a href="${j.poster}" target="_blank" rel="noopener" class="poster-link">
             📄 View Research Poster ↗
           </a>
         ` : ""}
-        <ul class="points">${j.points.map((p) => `<li>${p}</li>`).join("")}</ul>
         <div class="chips">${j.skills.map((s) => `<span>${s}</span>`).join("")}</div>
+        <ul class="points">${j.points.map((p) => `<li>${p}</li>`).join("")}</ul>
         <p class="trail-info" id="trailInfo"></p>
         <div class="job-nav">
           <button class="btn small" ${i === 0 ? "disabled" : ""} data-go="${i - 1}">← Previous</button>

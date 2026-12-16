@@ -14,28 +14,46 @@ const BANNER = "window";
    To choose a specific climb, add a line like:  mountain: "Lynn Valley",            */
 const JOBS = [
   {
-    role: "Research Assistant", org: "TRIUMF", when: "January 2023 - August 2023",
-    summary: "As part of the TRINAT group, I designed and validated circuit boards to improve electronics used in experiments investigating properties of neutrino particles. You can check out my research poster here",
+    role: "GPU Architecture Researcher", org: "UBC ECE - Aamodt Group", when: "May - Aug 2026",
+    summary: "Investigated and proposed Graphic Processing Units (GPUs) architecture modifications to improve computational performance for neural network based robotic path planning. Research findings have been submitted to an academic conference for review. reach out to learn more!",
 
-    poster: "shared/documents/Kawasme-TRIUMF-Poster.pdf",
-    points: ["Increased precision of experimental measurements by designing Printed Circuit Boards (PCBs) in Altium, reducing scintillator detector pulse risetimes by 10x to improve measurement precision", "Validated hardware performance against SPICE circuit simulations using oscilloscope captures to ensure functionality", "Processed and analyzed collected results in Python"],
+  summary: "Investigated GPU architecture modifications to improve computational performance for neural-network-based robotic path planning. My primary research focused on proposing GPU modifications, with findings submitted to an academic conference for review. I also contributed to a separate published research paper, linked below. Reach out to learn more!",
 
-    //"Developed test plans, designed test fixtures, and created experimental setups to ensure reliable and repeatable hardware validation."
+    points: [
+      "Profiled autonomous driving ML models on NVIDIA GPUs, identifying memory bandwidth as the dominant performance bottleneck.",
+      "Designed software and hardware techniques that reduced memory bandwidth demand by <strong>70%</strong>, achieving a <strong>2.6x end-to-end speedup</strong> with only <strong>4.5% accuracy loss</strong>.",
+      "Extended <strong>GPGPU-Sim</strong> in C++ to support simulation of modern GPU architectures.",
+      "Presented research publications and experimental results at reading groups, incorporating feedback to guide research direction."
+    ],
+    skills: ["GPU Architecture design", "CUDA", "C++", "Python", "Robotics", "Machine Learning", "Path planning", "GPU simulation", "Nsight systems", "Nsight Compute"],
+  
+    paper: "https://arxiv.org/pdf/2603.01517v2",
+    paperTitle: "RoboGPU: Accelerating GPU Collision Detection for Robotics",
 
-    skills: ["PCB Design", "Altium", "Oscilloscope", "LTSpice Circuit Simulation", "Test fixtures"],
   },
+  
   {
-    role: "Firmware Intern", org: "Company Two", when: "Jan – Apr 2026",
-    summary: "Firmware for a battery-powered IoT device.",
-    points: ["Added a low-power sleep mode (3× battery life)", "Wrote a bootloader update over Bluetooth", "Code reviewed by senior engineers every week"],
-    skills: ["C", "BLE", "Low-power design"],
+    role: "Firmware Validation Co-op", org: "Solidigm", when: "January - August 2025",
+    summary: "Validated firmware for Solid State Drive used in data centre applications",
+    points: [
+      "Optimized Python stress-testing framework for NVMe and I2C interfaces, reducing command queuing latency from <strong>30s to 1ms</strong> and enabling faster test cycles and earlier bug detection.",
+      "Contributed <strong>19</strong> pull requests to automated test suites in Git, expanding test coverage and improving SSD reliability.",
+      "Presented stress-testing framework improvements to approximately 60 firmware engineers, demonstrating enhanced bug detection."
+    ],
+    skills: ["C", "Python", "Stress testing", "NVMe", "PCIe", "Jira", "Git", "Client-Specific Testing & Validation"],
   },
+
   {
-    role: "Embedded Software Intern", org: "Company Three", when: "May – Aug 2026",
-    summary: "Firmware for a sensor board on a team of 6. My biggest climb so far.",
-    points: ["Wrote and tested I²C / SPI sensor drivers in C", "Cut device boot time by 30%", "Added hardware-in-the-loop tests to CI"],
-    skills: ["C", "RTOS", "CI"],
-  },
+  role: "Research Assistant", org: "TRIUMF", when: "January 2023 - August 2023",
+  summary: "As part of the TRINAT group, I designed and validated circuit boards to improve electronics used in experiments investigating properties of neutrino particles. You can check out my research poster here",
+
+  poster: "shared/documents/Kawasme-TRIUMF-Poster.pdf",
+  points: ["Increased precision of experimental measurements by designing Printed Circuit Boards (PCBs) in Altium, reducing scintillator detector pulse risetimes by 10x to improve measurement precision", "Validated hardware performance against SPICE circuit simulations using oscilloscope captures to ensure functionality", "Processed and analyzed collected results in Python"],
+
+  //"Developed test plans, designed test fixtures, and created experimental setups to ensure reliable and repeatable hardware validation."
+
+  skills: ["PCB Design", "Altium", "Oscilloscope", "LTSpice Circuit Simulation", "Test fixtures"],
+},
 ];
 
 /* ---------- 02 · PROJECTS: shown as an activity feed, like Strava ----------
