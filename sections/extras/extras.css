@@ -5,7 +5,7 @@
 #s2sSvg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .s2s-far { fill: var(--m-back); opacity: .55; }
 .s2s-chief { fill: color-mix(in srgb, var(--muted) 45%, var(--bg)); }
-.s2s-tag { font: 11px "JetBrains Mono", monospace; fill: var(--muted); }
+.s2s-tag { font: 11px var(--font-mono); fill: var(--muted); }
 .s2s-tag.sea { fill: #fff; }
 .s2s-sea { fill: var(--water); }
 .s2s-area { fill: color-mix(in srgb, var(--forest) 30%, var(--bg)); }
@@ -21,10 +21,10 @@
 .s2s-stop.passed .pin { border-color: var(--route); }
 .s2s-stop.people .pin { border-style: dashed; }
 .s2s-stop.on .pin { transform: scale(1.18); background: var(--sun); border-color: var(--text); }
-.s2s-stop .name { font: 600 .7rem "JetBrains Mono", monospace; margin-top: 2px; background: color-mix(in srgb, var(--surface) 80%, transparent); padding: 0 4px; border-radius: 4px; white-space: nowrap; }
+.s2s-stop .name { font: 600 .7rem var(--font-mono); margin-top: 2px; background: color-mix(in srgb, var(--surface) 80%, transparent); padding: 0 4px; border-radius: 4px; white-space: nowrap; }
 .s2s-stop::after { content: ""; position: absolute; top: 58px; height: 200px; border-left: 2px dashed color-mix(in srgb, var(--muted) 45%, transparent); }
 .s2s-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.s2s-read { font: .9rem "JetBrains Mono", monospace; color: var(--muted); }
+.s2s-read { font: .9rem var(--font-mono); color: var(--muted); }
 .s2s-read b { color: var(--text); }
 .s2s-card { display: grid; grid-template-columns: auto 1fr; gap: 18px; margin-top: 16px; padding: 20px; border-radius: 12px; background: var(--bg); animation: fadein .35s; }
 .s2s-icon { font-size: 2.6rem; }

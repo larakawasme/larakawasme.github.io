@@ -17,13 +17,15 @@
 .act.flash { animation: flash 1.6s ease-out; }
 @keyframes flash { 0%, 30% { box-shadow: 0 0 0 3px var(--coral), var(--shadow); } 100% { box-shadow: var(--shadow); } }
 .act-when { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 6px; }
-.act-dates { font: 600 .78rem "JetBrains Mono", monospace; color: var(--route); letter-spacing: .02em; }
+.act-dates { font: 600 .82rem var(--font-label); color: var(--route); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.stats small, .act-stats small { font-family: var(--font-label); }
+
 .act-type { font-size: .78rem; color: var(--muted); padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--sage) 22%, transparent); }
 .act h3 { font-size: 1.2rem; margin: 2px 0 4px; cursor: pointer; }
 .act h3:hover { color: var(--route); }
 .act-desc { margin: 0 0 12px; color: var(--muted); font-size: .95rem; }
 .act-stats { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 10px; }
-.act-stats small { display: block; font-size: .66rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.act-stats small { display: block; font-size: .66rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
 .act-stats b { font-size: 1.25rem; }
 .act-pr { display: flex; gap: 8px; align-items: center; margin: 2px 0 0; padding: 7px 11px; border-radius: 10px; font-size: .88rem;
   background: color-mix(in srgb, var(--blush) 40%, transparent); }
@@ -34,7 +36,7 @@
 .act-media { width: 100%; max-height: 420px; aspect-ratio: 16 / 9; border-radius: 12px; object-fit: cover; display: block; background: #000; }
 .act-media.empty { aspect-ratio: auto; height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 3rem;
   background: linear-gradient(135deg, color-mix(in srgb, var(--sage) 45%, var(--bg)), color-mix(in srgb, var(--sea) 40%, var(--bg))); }
-.act-media.empty small { font: .72rem "JetBrains Mono", monospace; color: var(--text); background: color-mix(in srgb, var(--surface) 80%, transparent); padding: 3px 10px; border-radius: 999px; }
+.act-media.empty small { font: .72rem var(--font-mono); color: var(--text); background: color-mix(in srgb, var(--surface) 80%, transparent); padding: 3px 10px; border-radius: 999px; }
 .act-story { max-width: 70ch; margin-top: 16px; }
 .act-story p { margin: 0 0 1em; line-height: 1.7; }
 .act-story figure { margin: 18px 0; }

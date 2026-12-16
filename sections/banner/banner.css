@@ -4,13 +4,23 @@
 .hero[data-banner="window"] .bn-window, .hero[data-banner="knit"] .bn-knit { display: block; }
 
 .hero-copy { position: absolute; z-index: 5; left: clamp(16px, 6vw, 96px); top: 50%; transform: translateY(-50%); max-width: 470px; }
-.hero-copy .eyebrow { color: inherit; opacity: .75; letter-spacing: .14em; }
-.hero-name { font: 400 clamp(3rem, 7vw, 5.6rem)/1 "Fraunces", serif; letter-spacing: -.02em; margin: 0 0 18px; }
-.hero-copy .lede { font: 300 1.15rem/1.55 "Fraunces", serif; color: inherit; opacity: .85; margin: 0; }
+.hero-copy .eyebrow { font-size: 1.1rem;  font-family: var(--font-mono); color: inherit; opacity: .75; letter-spacing: .14em; }
+.hero-name { font: 400 clamp(3rem, 7vw, 5.6rem)/1 var(--font-head); letter-spacing: -.02em; margin: 0 0 18px; }
+.hero-copy .lede { font: 500 1.4rem/1.55 var(--font-head); color: inherit; opacity: 1; margin: 0; }
 
 /* ---- window seat ---- */
-.hero[data-banner="window"] { --wall: #efd9c8; --light: #fff4e6; --frame: #FBF1E4; --sil: #1d2b27; --txt: #0B3A30; color: var(--txt); }
-.hero[data-banner="window"] .hero-copy { max-width: 400px; }
+.hero[data-banner="window"] {
+  --wall: #efd9c8;
+  --light: #fff4e6;
+  --frame: #FBF1E4;
+  --sil: #1d2b27;
+  --txt: #17352F;
+  color: var(--txt);
+}
+
+.hero[data-banner="window"] .hero-copy {
+  color: var(--txt);
+} 
 .wall { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 75% at 70% 52%, color-mix(in srgb, var(--light) 45%, var(--wall)), var(--wall) 60%, color-mix(in srgb, var(--wall) 70%, #000) 115%); }
 .window { position: absolute; right: 6%; top: 9%; width: min(52%, 820px); height: 66%; border-radius: 4px; overflow: hidden;
   box-shadow: 0 0 0 16px var(--frame), 0 0 0 17px rgba(0,0,0,.12), 0 30px 60px -20px rgba(0,0,0,.35), inset 0 0 40px rgba(0,0,0,.18); }
@@ -29,9 +39,18 @@
 @keyframes tail { 0%, 70%, 100% { transform: rotate(0deg); } 78% { transform: rotate(-9deg); } 86% { transform: rotate(4deg); } }
 .hero[data-banner="window"] .btn:not(.primary) { color: var(--txt); border-color: var(--txt); }
 .hero[data-banner="window"] .btn.primary { background: #355E58; border-color: #355E58; color: #FBF1E4; }
-.clock { display: none; position: absolute; z-index: 6; left: clamp(16px, 6vw, 96px); bottom: 24px; gap: 6px; align-items: center; flex-wrap: wrap; font: 500 .72rem "JetBrains Mono", monospace; color: var(--txt); }
+.clock { display: none; position: absolute; z-index: 6; left: clamp(16px, 6vw, 96px); bottom: 24px; gap: 6px; align-items: center; flex-wrap: wrap; font: 500 1.1rem var(--font-mono); color: var(--txt); }
 .hero[data-banner="window"] .clock { display: flex; }
-.clock button { background: rgba(255,255,255,.18); color: inherit; border: 1px solid currentColor; border-radius: 999px; padding: 3px 10px; font: inherit; cursor: pointer; opacity: .75; }
+.clock button {
+  background: rgba(255,255,255,.18);
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font: 500 .8rem var(--font-mono);
+  cursor: pointer;
+  opacity: .75;
+}
 .clock button.on { opacity: 1; background: rgba(255,255,255,.4); }
 
 /* ---- Fair Isle knit ---- */

@@ -194,7 +194,10 @@ function startWindow() {
     banner.style.setProperty("--wall", wall); banner.style.setProperty("--light", light);
     banner.style.setProperty("--frame", mix("#FBF1E4", wall, 0.35 + night * 0.35));
     banner.style.setProperty("--sil", mix("#0B3A30", "#000000", 0.35 + night * 0.3));
-    banner.style.setProperty("--txt", lum(wall) < 0.42 ? "#FBF1E4" : "#0B3A30");
+    const textColor = lum(wall) < 0.55 ? "#FFFFFF" : "#17352F";
+
+    banner.style.setProperty("--txt", textColor);
+    banner.style.setProperty("color", textColor); 
     const vt = document.getElementById("vt");
     if (vt) { const hh = Math.floor(h), mm = Math.floor((h - hh) * 60); vt.textContent = `Vancouver ${((hh + 11) % 12) + 1}:${String(mm).padStart(2, "0")} ${hh < 12 ? "am" : "pm"} · `; }
 

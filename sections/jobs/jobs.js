@@ -62,8 +62,8 @@
     selected = i;
     tabs.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === i));
     if (i < 0) {
-      card.innerHTML = `<p class="eyebrow">the north shore</p><h3>${JOBS.length} internships, ${JOBS.length} mountains</h3>
-        <p class="muted">The North Shore&rsquo;s classic road climbs, seen from downtown Vancouver across Burrard Inlet. Pick one to ride it and see the job that goes with it.</p>
+      card.innerHTML = `<p class="eyebrow">Work Experience</p><h3> Pick a peak </h3>
+        <p class="muted"> Each flag on the map is matched to one of my internships. Click one or choose from below.</p>
         <ul class="job-list">${JOBS.map((j, k) => `<li><button data-i="${k}">🚴 <b>${j._m.short}</b> · ${j.role}, ${j.org}</button></li>`).join("")}</ul>`;
       card.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => select(+b.dataset.i)));
     } else {
