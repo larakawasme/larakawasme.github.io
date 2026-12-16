@@ -1,26 +1,20 @@
-/* 04 · Hobbies: run log and bookshelf */
-.hobbies { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; }
-.hobbies .card { padding: 22px; }
-.hobbies h3 { font-size: 1.35rem; }
-.run-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
-.run-tabs button, .book-tab { border: 1px solid var(--line); background: var(--bg); color: var(--text); padding: 6px 12px; border-radius: 999px; cursor: pointer; font: inherit; font-size: .85rem; }
-.run-tabs button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
-.run-chart { position: relative; height: 170px; border-left: 2px solid var(--line); border-bottom: 2px solid var(--text); margin: 8px 0 12px; }
-#runSvg { width: 100%; height: 100%; display: block; }
-.run-area { fill: color-mix(in srgb, var(--ocean) 25%, transparent); }
-.run-line { fill: none; stroke: var(--ocean); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
-.run-dot { position: absolute; font-size: 1.5rem; transform: translate(-50%, -90%) scaleX(-1); pointer-events: none; }
-.run-axis { position: absolute; left: 6px; font: .65rem "JetBrains Mono", monospace; color: var(--muted); }
-.run-axis.top { top: 0; } .run-axis.bottom { bottom: 2px; }
-.run-info p { margin: 0 0 6px; }
-.shelf { display: flex; align-items: flex-end; gap: 4px; height: 210px; padding: 0 12px; margin: 16px 0 14px; border-bottom: 12px solid #8a6644; border-radius: 0 0 4px 4px; }
-.book { width: 42px; height: var(--h); background: var(--c); border: 0; border-radius: 3px 3px 0 0; cursor: pointer; padding: 8px 0; color: #fff;
-  box-shadow: inset -5px 0 0 rgba(0,0,0,.18), inset 4px 0 0 rgba(255,255,255,.12); transition: transform .3s; display: flex; justify-content: center; }
-.book span { writing-mode: vertical-rl; transform: rotate(180deg); font-size: .72rem; font-weight: 600; letter-spacing: .02em; overflow: hidden; max-height: 100%; }
-.book:hover { transform: translateY(-6px); }
-.book.out { transform: translateY(-22px) rotate(-4deg); }
-.book.current { outline: 2px dashed var(--sun); outline-offset: 2px; }
-.bookend { margin-left: auto; font-size: 2.4rem; line-height: 1; }
-.book-info h4 { font-size: 1.1rem; margin: 0; }
-.book-info p { margin: 2px 0 6px; }
-.stars { color: var(--sun); letter-spacing: 2px; }
+/* 04 · Hobbies: polaroid wall */
+.polaroids { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 30px; padding: 24px 0; }
+.polaroid { position: relative; width: 230px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer;
+  perspective: 900px; transform: rotate(var(--tilt)); transition: transform .3s; }
+.polaroid:hover, .polaroid:focus-visible { transform: rotate(0) translateY(-8px) scale(1.03); z-index: 2; outline: none; }
+/* strip of tape */
+.polaroid::before { content: ""; position: absolute; top: -12px; left: 50%; width: 80px; height: 24px; z-index: 3;
+  transform: translateX(-50%) rotate(-3deg); background: color-mix(in srgb, var(--coral) 45%, transparent); }
+.pol-inner { position: relative; transition: transform .6s; transform-style: preserve-3d; }
+.polaroid.flipped .pol-inner { transform: rotateY(180deg); }
+/* the paper stays white in dark mode, like a real print */
+.pol-face { background: #fff; color: #2a2a2a; padding: 12px 12px 18px; border-radius: 2px;
+  box-shadow: var(--shadow); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pol-photo { aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; background: var(--sage); font-size: 4rem; }
+.pol-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pol-caption { margin: 14px 0 0; font: 700 1.5rem/1.1 "Caveat", cursive; text-align: center; }
+.pol-back { position: absolute; inset: 0; transform: rotateY(180deg); display: flex; flex-direction: column;
+  justify-content: center; text-align: center; gap: 10px; padding: 18px; }
+.pol-back h3 { margin: 0; font: 700 1.6rem "Caveat", cursive; color: var(--route); }
+.pol-back p { margin: 0; font: 500 1.25rem/1.25 "Caveat", cursive; }
