@@ -4,10 +4,6 @@
 const $ = (s) => document.querySelector(s);
 const P = (window.Portfolio = window.Portfolio || {});
 
-// Which club each project was built with (from EXTRAS[].projects in data.js)
-const clubOf = {};
-(typeof EXTRAS !== "undefined" ? EXTRAS : []).forEach((x, i) => (x.projects || []).forEach((name) => (clubOf[name] = i)));
-
 /* ---------- filter buttons, one per project type ---------- */
 const types = [...new Set(PROJECTS.map((p) => p.type).filter(Boolean))];
 $("#feedSide").innerHTML = `
@@ -41,7 +37,6 @@ const kudosKey = (p) => "kudos:" + p.name;
 const hasKudos = (p) => { try { return localStorage.getItem(kudosKey(p)) === "1"; } catch (e) { return false; } };
 
 $("#feed").innerHTML = PROJECTS.map((p, i) => {
-  const club = clubOf[p.name];
   return `
   <article class="card act" id="project-${i}" data-type="${p.type || ""}">
     <p class="act-when"><span class="act-dates">${p.dates || p.date || ""}</span>${p.type ? `<span class="act-type">${p.icon || ""} ${p.type}</span>` : ""}</p>
@@ -54,8 +49,7 @@ $("#feed").innerHTML = PROJECTS.map((p, i) => {
       ${media(p)}
       ${writeUp(p)}
       ${p.tags && p.tags.length ? `<h4>Built with</h4><div class="chips">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>` : ""}
-      ${club !== undefined ? `<button class="act-club" data-club="${club}">${EXTRAS[club].icon} Made with ${EXTRAS[club].title} →</button>` : ""}
-    </div>
+\     </div>
 
     <footer class="act-foot">
       <button class="kudos${hasKudos(p) ? " given" : ""}" data-i="${i}" aria-pressed="${hasKudos(p)}">👏 <span>${hasKudos(p) ? "Kudos given" : "Give kudos"}</span></button>
@@ -93,13 +87,6 @@ document.querySelectorAll(".kudos").forEach((b) => b.addEventListener("click", (
   b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
   try { on ? localStorage.setItem(kudosKey(p), "1") : localStorage.removeItem(kudosKey(p)); } catch (e) {}
 }));
-
-// "made with" club button: jump to that stop on the Sea-to-Sky
-document.querySelectorAll(".act-club").forEach((b) => b.addEventListener("click", () => {
-  if (P.goToStop) P.goToStop(+b.dataset.club);
-  const ex = $("#extras"); if (ex) ex.scrollIntoView({ behavior: "smooth" });
-}));
-
 // Other sections (the Sea-to-Sky) can open a project: show it, open it, scroll to it, highlight it
 P.openProject = (i) => {
   const card = cards[i]; if (!card) return;
