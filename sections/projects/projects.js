@@ -77,13 +77,15 @@ function media(p) {
     return `
       <article class="card act" id="project-${i}" data-type="${projectTypes.join(",")}">
 
-        <p class="act-when">
+        <div class="project-top">
           <span class="act-dates">${p.dates || p.date || ""}</span>
 
-          <span class="act-types">
-            ${projectTypes.map((t) => `<span class="act-type">${t}</span>`).join("")}
-          </span> 
-        </p>
+          ${p.tags && p.tags.length
+            ? `<div class="chips project-skills">
+                 ${p.tags.map((t) => `<span>${t}</span>`).join("")}
+               </div>`
+            : ""}
+        </div>
 
         <h3>${p.name}</h3>
 
@@ -101,9 +103,6 @@ function media(p) {
           ${media(p)}
           ${writeUp(p)}
 
-          ${p.tags && p.tags.length
-            ? `<h4>Built with</h4><div class="chips">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>`
-            : ""}
         </div>
 
         <footer class="act-foot">

@@ -106,16 +106,28 @@ const PROJECTS = [
       "To implement these instructions, I designed the following state machine",
 
       {
-        image: "shared/images/biomusic-2.jpg",
-        caption: "Testing the embedded system"
+        image: "shared/photos/cpu-project/8bit-cpu-FSM.png",
+        title: "Designed FSM for turing complete CPU"
+      },
+      "The architecture of the CPU is shown in the hardware diagrams below with the overall CPU design, the datapath, and the register file. The SystemVerilog code I wrote reflects these images.",
+      {
+        image: "shared/photos/cpu-project/overall-cpu-design.png",
+        title:"Overall CPU design",
+        caption: "The state machine drives the datapath, the program counter and interfaces with memory."
+      },
+      
+      {
+        image: "shared/photos/cpu-project/datapath.png",
+        title: "Simple RISC Machine Datapath.",
+        caption: "Register file, shifter, ALU, status register and writeback mux."
+      },
+       
+      {
+        image: "shared/photos/cpu-project/register-file.png",
+        title:"Register File",
+        caption: "Eight 16-bit registers with load enable. A 3:8 decoder ANDed with write selects which register to write on the clock edge. A second decoder drives a one-hot mux for the combinational read."
       },
 
-      "Finally, we integrated everything into one prototype.",
-
-      {
-        image: "shared/images/biomusic-3.jpg",
-        caption: "Final prototype"
-      }
     ],
     tags: ["SystemVerilog", "ModelSim", "Quartus"],
 

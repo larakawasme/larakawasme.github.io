@@ -94,6 +94,7 @@
   font-size: 1rem;
   color: var(--text);
   margin: 10px 0 0;
+  text-align: center;
 }
 
 /* Normal figure caption */
@@ -103,4 +104,25 @@
   line-height: 1.6;
   color: var(--muted);
   margin: 4px 0 0;
+  text-align: center;
+}
+
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.project-skills {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.project-skills span {
+  font-size: 0.75rem;
 }
