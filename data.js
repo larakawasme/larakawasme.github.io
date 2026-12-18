@@ -14,10 +14,9 @@ const BANNER = "window";
    To choose a specific climb, add a line like:  mountain: "Lynn Valley",            */
 const JOBS = [
   {
-    role: "GPU Architecture Researcher", org: "UBC ECE - Aamodt Group", when: "May - Aug 2026",
-    summary: "Investigated and proposed Graphic Processing Units (GPUs) architecture modifications to improve computational performance for neural network based robotic path planning. Research findings have been submitted to an academic conference for review. reach out to learn more!",
+    role: "GPU Architecture Researcher", org: "UBC ECE - Aamodt Group", when: "May - September 2026",
 
-  summary: "Investigated GPU architecture modifications to improve computational performance for neural-network-based robotic path planning. My primary research focused on proposing GPU modifications, with findings submitted to an academic conference for review. I also contributed to a separate published research paper, linked below. Reach out to learn more!",
+  summary: "Investigated and proposed Graphic Processing Units (GPUs) architecture modifications to improve computational performance for neural network based robotic path planning. Research findings have been submitted to an academic conference for review. I also contributed to a separate published research paper, linked below. Reach out to learn more!",
 
     points: [
       "Profiled autonomous driving ML models on NVIDIA GPUs, identifying memory bandwidth as the dominant performance bottleneck.",
@@ -81,6 +80,47 @@ const PROJECTS = [
       // { image: "images/biomusic-img.jpg", caption: "The first working prototype" },
     ],
     tags: ["C", "Zephyr", "RTOS"], code: "https://github.com/fill", video: "",
+  },
+
+    {
+    name: "8-bit CPU", type: ["Hardware"], icon: "👾", dates: "September 2024 - December 2024",
+    desc: "Built a turing-complete, simple RISC 8-bit CPU that implements a simple ARM based instruction set and branching.",
+    stats: [["Instruction set", "ARM based"], ["Instructions supported", "17"]],
+    pr: "Placed top 5 in class of 300",
+    more: [
+      "This project was done as part of CPEN211, Computing Systems 1. This project was written in <strong>SystemVerilog</strong> with functional synthesis done in <strong>Quartus</strong>. Testing was done by writing test benches in SystemVerilog where every edge case and expected behaviours were tested and verified. In a competition that tested speed of our CPUS with our classmates, <strong> I scored in the top 5 class of 300 for fastest CPU</strong>. I do not share the code for this project due to UBC policies, but below I explain our implementation.",
+
+      "Ultimately, this project implemented the following instructions to make a turing complete CPU",
+      {
+        image: "shared/photos/cpu-project/data-proc-move-instruction.png",
+        title: "Data Processing and Data Movement Instructions",
+        caption:"The 16-bit encoding for each data-movement, arithmetic/logic, and memory instruction. The opcode and op fields (bits 15-11) select the instruction, and the remaining bits hold the register numbers (Rn, Rd, Rm), the shift, or immediate."
+      },
+
+      {
+        image: "shared/photos/cpu-project/ctrl-instructions.png",
+        title: "Control Instructions",
+        caption:"Branch, call/return, and halt encodings. Branches add a signed 8-bit offset to PC+1 based on the Z, N and V flags set by CMP  BL and BLX save PC+1 in R7, and BX returns by copying a register into the PC."
+      },
+
+      "To implement these instructions, I designed the following state machine",
+
+      {
+        image: "shared/images/biomusic-2.jpg",
+        caption: "Testing the embedded system"
+      },
+
+      "Finally, we integrated everything into one prototype.",
+
+      {
+        image: "shared/images/biomusic-3.jpg",
+        caption: "Final prototype"
+      }
+    ],
+    tags: ["SystemVerilog", "ModelSim", "Quartus"],
+
+    
+
   },
   
 ]

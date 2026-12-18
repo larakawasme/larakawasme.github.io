@@ -26,19 +26,32 @@
 
   /* ---------- Project cards ---------- */
 
-  function media(p) {
-    return p.video
-      ? `<video class="act-media" src="${p.video}" controls muted loop playsinline preload="metadata"></video>`
-      : `<div class="act-media empty"><span>${p.icon || "🔧"}</span><small>Video coming soon</small></div>`;
-  }
+function media(p) {
+  if (!p.images || !p.images.length) return "";
 
-  // Write-up: text becomes paragraphs, images become pictures
+  return `
+    <div class="act-gallery">
+      ${p.images.map((img) => `
+        <figure>
+          <img src="${img.src}" alt="${img.caption || p.name}" loading="lazy">
+          ${img.caption ? `<figcaption>${img.caption}</figcaption>` : ""}
+        </figure>
+      `).join("")}
+    </div>
+  `;
+}
+
+
   function writeUp(p) {
     const parts = (p.more || []).map((b) =>
       typeof b === "string"
         ? `<p>${b}</p>`
         : b && b.image
-          ? `<figure><img src="${b.image}" alt="${b.caption || p.name}" loading="lazy" />${b.caption ? `<figcaption>${b.caption}</figcaption>` : ""}</figure>`
+          ? `<figure>
+              <img src="${b.image}" alt="${b.title || p.name}" loading="lazy" />
+              ${b.title ? `<p class="figure-title">${b.title}</p>` : ""}
+              ${b.caption ? `<p class="figure-caption">${b.caption}</p>` : ""}
+            </figure>`
           : ""
     );
 
