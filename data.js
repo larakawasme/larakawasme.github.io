@@ -71,7 +71,7 @@ const JOBS = [
 const PROJECTS = [
   {
     name: "BioMusic", type: ["Hardware", "Software", "Embedded"], icon: "🎶", dates: "September 2026 - Current",
-    desc: "BIOMUSIC! fill this innn",
+    desc: "BioMusic is an assistive technology intended to provide an alternative avenue of expression for minimally-communicative persons. Music is played based on changes in physiological signals, reflecting the internal state of an individual.",
     stats: [["Music played", "x"], ["signals measures", "4"], ["Fun had", "so much"]],
     pr: "Music played in xx",
     more: [
@@ -79,16 +79,16 @@ const PROJECTS = [
       "Add more paragraphs, images, and videos",
       // { image: "images/biomusic-img.jpg", caption: "The first working prototype" },
     ],
-    tags: ["C", "Zephyr", "RTOS"], code: "https://github.com/fill", video: "",
+    tags: ["C", "Zephyr", "RTOS", "Biomedical"], code: "https://github.com/fill", video: "",
   },
 
     {
-    name: "8-bit CPU", type: ["Hardware"], icon: "👾", dates: "September 2024 - December 2024",
+    name: "8-bit CPU", type: ["Hardware"], icon: "👾", dates: "Sept. 2024 - Dec. 2024",
     desc: "Built a turing-complete, simple RISC 8-bit CPU that implements a simple ARM based instruction set and branching.",
     stats: [["Instruction set", "ARM based"], ["Instructions supported", "17"]],
     pr: "Placed top 5 in class of 300",
     more: [
-      "This project was done as part of CPEN211, Computing Systems 1. This project was written in <strong>SystemVerilog</strong> with functional synthesis done in <strong>Quartus</strong>. Testing was done by writing test benches in SystemVerilog where every edge case and expected behaviours were tested and verified. In a competition that tested speed of our CPUS with our classmates, <strong> I scored in the top 5 class of 300 for fastest CPU</strong>. I do not share the code for this project due to UBC policies, but below I explain our implementation.",
+      "This project was done as part of CPEN211, Computing Systems 1. This project was written in <strong>SystemVerilog</strong> with functional synthesis done in <strong>Quartus</strong>. Testing was done by writing test benches in SystemVerilog where every edge case and expected behaviours were tested and verified. In a competition that the tested speed of our CPUS against our classmates, <strong> I scored in the top 5 in a class of 300 for fastest CPU</strong>. I do not share the code for this project due to UBC policies, but below I explain our implementation.",
 
       "Ultimately, this project implemented the following instructions to make a turing complete CPU",
       {

@@ -10,7 +10,24 @@
 .side-filters button.on { background: var(--route); border-color: var(--route); color: var(--bg); }
 
 /* two compact cards per row; an opened card spans the whole row */
-.feed { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.feed {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.feed > .act {
+  box-sizing: border-box;
+  min-width: 0;
+  height: auto;
+}
+
+.feed > .act .act-foot {
+  margin-top: 12px;
+}
+
 .act { padding: 16px 18px 12px; scroll-margin-top: 90px; display: flex; flex-direction: column; }
 .act[hidden] { display: none; }
 .act.open { grid-column: 1 / -1; }
@@ -24,8 +41,11 @@
 .act h3 { font-size: 1.2rem; margin: 2px 0 4px; cursor: pointer; }
 .act h3:hover { color: var(--route); }
 .act-desc { margin: 0 0 12px; color: var(--muted); font-size: .95rem; }
-.act-stats { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 10px; }
+/* .act-stats { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 10px; } */
+.act-stats { display: flex; gap: 24px; flex-wrap: wrap; margin-top: auto; margin-bottom: 10px; }
 .act-stats small { display: block; font-size: .66rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+
+
 .act-stats b { font-size: 1.25rem; }
 .act-pr { display: flex; gap: 8px; align-items: center; margin: 2px 0 0; padding: 7px 11px; border-radius: 10px; font-size: .88rem;
   background: color-mix(in srgb, var(--blush) 40%, transparent); }
@@ -58,10 +78,21 @@
 .act-foot .act-code + .act-toggle, .act-foot .kudos + .act-toggle { margin-left: auto; }
 .act-foot .act-code + .act-toggle { margin-left: 0; }
 
+
 @media (max-width: 760px) {
-  .feed { grid-template-columns: minmax(0, 1fr); }
-  .act-stats { gap: 18px; }
+  .feed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feed > .act {
+    height: auto;
+  }
+
+  .act-stats {
+    gap: 18px;
+  }
 }
+
 
 /* thin coral line across the top of each card */
 .act { border-top: 3px solid var(--coral); }
