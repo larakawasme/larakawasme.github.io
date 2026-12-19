@@ -43,9 +43,11 @@ function media(p) {
 
 
   function writeUp(p) {
-    const parts = (p.more || []).map((b) =>
-      typeof b === "string"
-        ? `<p>${b}</p>`
+  const parts = (p.more || []).map((b) =>
+    typeof b === "string"
+      ? `<p>${b}</p>`
+      : b && b.heading
+        ? `<h4 class="story-heading">${b.heading}</h4>`
         : b && b.image
           ? `<figure>
               <img src="${b.image}" alt="${b.title || p.name}" loading="lazy" />
@@ -53,7 +55,7 @@ function media(p) {
               ${b.caption ? `<p class="figure-caption">${b.caption}</p>` : ""}
             </figure>`
           : ""
-    );
+  );
 
     return parts.length
       ? `<div class="act-story">${parts.join("")}</div>`

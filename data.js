@@ -70,16 +70,24 @@ const JOBS = [
           Put your images in an "images" folder. Write as much or as little as you like. */
 const PROJECTS = [
   {
-    name: "BioMusic", type: ["Hardware", "Software", "Embedded"], icon: "🎶", dates: "September 2026 - Current",
+    name: "BioMusic", type: ["Hardware", "Software", "Embedded"], icon: "🎶", dates: "Sept. 2026 - Current",
     desc: "BioMusic is an assistive technology intended to provide an alternative avenue of expression for minimally-communicative persons. Music is played based on changes in physiological signals, reflecting the internal state of an individual.",
-    stats: [["Music played", "x"], ["signals measures", "4"], ["Fun had", "so much"]],
-    pr: "Music played in xx",
+    stats: [["Instrument played", "Guitar"], ["Real signals measures", "1 (more in progress)"]],
+    pr: "Current Avg latency: <strong> 80ms </strong>",
     more: [
-      "Write about project here: why we built it, how it works, current status. challenges",
-      "Add more paragraphs, images, and videos",
+      {heading: "Background"},
+      "BioMusic is my project for my 8-month capstone this year! For our project, we are working with the BIAPT Lab at UBC. BioMusic works by producing music based on the changes in physiological signals. This is used by minimally-communicative individuals and their caregivers to communicate their internal emotional state.",
+
+      {heading: "Problem Statement"},
+       "A version of BioMusic existed before we began on this project and was being used by individuals with complex autism and profound and multiple intellectual disabilities. However, the existing BioMusic device used a finger-tip sensor to collect physiological signals. An issue with the fingertip sensor is the form factor is not suitable for use by some individuals, as it can disrupt those with sensory sensitivities, and not fit on those who experience spasticity. Due to the highly visible location of its placement, it can be tempting to ingest or remove. Moreover, the fingertip sensor is sensitive to motion artifacts, which can distort the signal whenever the individual moves their hand.Finally, our client wants to expand the use of BioMusic to adults with advanced dementia, and the strength of the signals collected is weak at the finger tip due to biological changes from aging",
+
+      {heading: "Project Goals"},
+      "meowmeow",
+        {heading: "Progress So Far"},
+      "meowmeow",
       // { image: "images/biomusic-img.jpg", caption: "The first working prototype" },
     ],
-    tags: ["C", "Zephyr", "RTOS", "Biomedical"], code: "https://github.com/fill", video: "",
+    tags: ["C", "Cryptography", "Zephyr/RTOS", "Biomedical"], code: "https://github.com/fill", video: "",
   },
 
     {
