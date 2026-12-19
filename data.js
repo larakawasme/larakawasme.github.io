@@ -81,11 +81,17 @@ const PROJECTS = [
       {heading: "Problem Statement"},
        "A version of BioMusic existed before we began on this project and was being used by individuals with complex autism and profound and multiple intellectual disabilities. However, the existing BioMusic device used a finger-tip sensor to collect physiological signals. An issue with the fingertip sensor is the form factor is not suitable for use by some individuals, as it can disrupt those with sensory sensitivities, and not fit on those who experience spasticity. Due to the highly visible location of its placement, it can be tempting to ingest or remove. Moreover, the fingertip sensor is sensitive to motion artifacts, which can distort the signal whenever the individual moves their hand.Finally, our client wants to expand the use of BioMusic to adults with advanced dementia, and the strength of the signals collected is weak at the finger tip due to biological changes from aging",
 
-      {heading: "Project Goals"},
-      "meowmeow",
-        {heading: "Progress So Far"},
-      "meowmeow",
+    {heading: "Project Goals"},
+    "To address these issues, we are changing the form factor of the sensor to an epidermal electronic sensor. This sensor would be a skin adhesive patch that could be attached to the chest or back of an individual. Placing the sensor on the torso keeps it out of sight and hard to reach, which makes it much less likely to be removed. A soft, low-profile patch should also be more comfortable for individuals with sensory sensitivities and usable by those who experience spasticity.",
+
+    "Our main goals for this project are to: (1) collect clean physiological signals even when the individual moves, (2) get a strong enough signal from adults with advanced dementia, (3) keep the music responding in real time to changes in the collected signals, with a target latency of under 500ms, and (4) protect users' privacy while using BioMusic.",
+       { image: "shared/photos/biomusic/motion-artifacts.png",   caption: "Measured signal from the fingertip sensor during movement compared with the expected signal from the epidermal patch sensor."},
+    
+    {heading: "Progress So Far"},
+      "write about mcu selection, firmware development, and integration wiht a mock app ",
       // { image: "images/biomusic-img.jpg", caption: "The first working prototype" },
+      {heading: "Next steps"},
+      "write about january plans ",
     ],
     tags: ["C", "Cryptography", "Zephyr/RTOS", "Biomedical"], code: "https://github.com/fill", video: "",
   },
