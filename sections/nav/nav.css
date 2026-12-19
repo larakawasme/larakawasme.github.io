@@ -6,11 +6,10 @@
 .nav-links { display: flex; gap: 22px; margin-left: auto; }
 .nav-links a { text-decoration: none; color: var(--muted); font-size: .95rem; }
 .nav-links a:hover { color: var(--text); }
-.theme-toggle { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 50%; width: 34px; height: 34px; cursor: pointer; }
+/* .theme-toggle { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 50%; width: 34px; height: 34px; cursor: pointer; } */
 
 @media (max-width: 860px) {
   .nav-links { display: none; }
-  .theme-toggle { margin-left: auto; }
 }
 
 /* coral underline under the section you're looking at */

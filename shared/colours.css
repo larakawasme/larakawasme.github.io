@@ -38,7 +38,7 @@
   --m-front: #5F8C70;
 }
 
-/* ---- Dark mode (when the visitor's computer is set to dark, or they press ◐) ---- */
+/* ---- Dark mode (when the visitor's computer is set to dark, or they press ◐) ----
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0E1F1B; --surface: #152A25; --line: #28403A; --shadow: 0 8px 26px rgba(0, 0, 0, .4);
@@ -46,11 +46,12 @@
     --route: #9DC1A6; --forest: #9DC1A6; --ocean: #72B0AB;
     --sky: #16302A; --m-back: #2B4A42; --water: #2C5F66;
   }
-}
-/* (the same dark colours again, for when someone presses the ◐ button) */
+} */
+
+/* (the same dark colours again, for when someone presses the ◐ button)
 :root[data-theme="dark"] {
   --bg: #0E1F1B; --surface: #152A25; --line: #28403A; --shadow: 0 8px 26px rgba(0, 0, 0, .4);
   --text: #F3EADC; --ink: #F3EADC; --muted: #A9BFB5;
   --route: #9DC1A6; --forest: #9DC1A6; --ocean: #72B0AB;
   --sky: #16302A; --m-back: #2B4A42; --water: #2C5F66;
-}
+} */
