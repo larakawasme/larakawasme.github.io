@@ -111,7 +111,7 @@ const PROJECTS = [
     tags: ["C", "Cryptography", "Zephyr/RTOS", "Biomedical"], video: "shared/videos/biomusic-music-demo.mp4",
   },
 
-    {
+  {
     name: "8-bit CPU", type: ["Hardware"], icon: "👾", dates: "Sept. 2024 - Dec. 2024",
     desc: "Built a turing-complete, simple RISC 8-bit CPU that implements a simple ARM based instruction set and branching.",
     stats: [["Instruction set", "ARM based"], ["Instructions supported", "17"]],
@@ -159,11 +159,64 @@ const PROJECTS = [
 
     ],
     tags: ["SystemVerilog", "ModelSim", "Quartus"],
-
-    
-
   },
   
+
+    {
+    name: "Formula Electric", type: ["Hardware"], icon: "🔧", dates: "Month Year - Month Year",
+    desc: "",
+    stats: [["Label 1", ""], ["Label 2", ""]],
+    pr: "",
+    more: [
+      {heading: "Background"},
+      "To be filled in. Wireless telemetry project and PCB work!",
+      {
+        image: "shared/photos/project-folder/image-1.png",
+        title: "",
+        caption: ""
+      },
+
+      "A sentence introducing the next part.",
+      {
+        image: "shared/photos/project-folder/image-2.png",
+        title: "",
+        caption: ""
+      },
+
+      // { video: "shared/videos/project-demo.mp4", caption: "" },
+    ],
+    tags: [""],
+    video: "",
+    code: "",
+  },
+
+      {
+    name: "CPEN 391 project, ROS2 ", type: ["Hardware"], icon: "🔧", dates: "Month Year - Month Year",
+    desc: "",
+    stats: [["Label 1", ""], ["Label 2", ""]],
+    pr: "",
+    more: [
+      {heading: "Background"},
+      "to be filled in -- racing racing racing! ros2",
+      {
+        image: "shared/photos/project-folder/image-1.png",
+        title: "",
+        caption: ""
+      },
+
+      "A sentence introducing the next part.",
+      {
+        image: "shared/photos/project-folder/image-2.png",
+        title: "",
+        caption: ""
+      },
+
+      // { video: "shared/videos/project-demo.mp4", caption: "" },
+    ],
+    tags: [""],
+    video: "",
+    code: "",
+  },
 ]
 
 /* ---------- 03 · HOBBIES: running ----------*/
