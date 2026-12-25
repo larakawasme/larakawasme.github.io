@@ -26,26 +26,33 @@
 
   /* ---------- Project cards ---------- */
 
-function media(p) {
-  if (!p.images || !p.images.length) return "";
+  function media(p) {
+    const video = p.video
+      ? `<video class="act-media" src="${p.video}" controls playsinline preload="metadata"></video>`
+      : "";
 
-  return `
-    <div class="act-gallery">
-      ${p.images.map((img) => `
-        <figure>
-          <img src="${img.src}" alt="${img.caption || p.name}" loading="lazy">
-          ${img.caption ? `<figcaption>${img.caption}</figcaption>` : ""}
-        </figure>
-      `).join("")}
-    </div>
-  `;
-}
+    const gallery = p.images && p.images.length
+      ? `<div class="act-gallery">
+          ${p.images.map((img) => `
+            <figure>
+              <img src="${img.src}" alt="${img.caption || p.name}" loading="lazy">
+              ${img.caption ? `<figcaption>${img.caption}</figcaption>` : ""}
+            </figure>`).join("")}
+        </div>`
+      : "";
 
+    return video + gallery;
+  }
 
   function writeUp(p) {
   const parts = (p.more || []).map((b) =>
     typeof b === "string"
       ? `<p>${b}</p>`
+            : b && b.video
+        ? `<figure>
+            <video class="act-media" src="${b.video}" controls playsinline preload="metadata"></video>
+            ${b.caption ? `<p class="figure-caption">${b.caption}</p>` : ""}
+          </figure>`
       : b && b.heading
         ? `<h4 class="story-heading">${b.heading}</h4>`
         : b && b.image
